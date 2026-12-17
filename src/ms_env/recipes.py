@@ -241,7 +241,8 @@ def _env_steps(
         return []
     prefix = values["prefix"]
     channel_args = [part for channel in channels for part in ("--channel", channel)]
-    create = ["create", "--yes", "--quiet", "--prefix", prefix, *channel_args, *conda]
+    # Not --quiet: what it fetches, solves and installs (each package with its size) is said.
+    create = ["create", "--yes", "--prefix", prefix, *channel_args, *conda]
     steps = [
         RecipeStep(
             f"create the {name} environment",
@@ -253,7 +254,7 @@ def _env_steps(
         steps.append(
             RecipeStep(
                 f"pip install into {name}",
-                (values.get("python", f"{prefix}/bin/python"), "-m", "pip", "install", "--progress-bar", "off", *pip),
+                (values.get("python", f"{prefix}/bin/python"), "-m", "pip", "install", "--progress-bar", "raw", *pip),
                 timeout=3600.0,
             )
         )

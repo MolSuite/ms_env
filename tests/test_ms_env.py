@@ -89,7 +89,7 @@ def test_env_step_uses_the_manager_it_finds(tmp_path, monkeypatch):
     recipe = _spec(tmp_path).recipe(str(tmp_path / "home"), manager=str(manager))
     run_step(tools.recipe_steps(recipe)[1])
     assert log.read_text().split() == [
-        "create", "--yes", "--quiet", "--prefix", recipe.prefix, "--channel", "conda-forge", "faketool=1.0",
+        "create", "--yes", "--prefix", recipe.prefix, "--channel", "conda-forge", "faketool=1.0",
     ]
 
     # No hint: micromamba on PATH, before any download is attempted. A conda there is not taken.

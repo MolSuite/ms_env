@@ -184,11 +184,12 @@ def app_recipe(
     constraints.write_text(everything, encoding="utf-8")
     loose.write_text(by_pip, encoding="utf-8")
 
-    pip = (f"{prefix}/bin/python", "-m", "pip", "install", "--progress-bar", "off")
+    # raw: a `Progress <bytes> of <total>` line every 0.25 s of a download (pip >= 24.1)
+    pip = (f"{prefix}/bin/python", "-m", "pip", "install", "--progress-bar", "raw")
     # ponytail: one version the index lacks drops every pin of what conda installed here, not
     # just that one. Drop them one by one if a host ever ends up too far from this environment.
     pinned = (
-        'pip() { "$0" -m pip install --progress-bar off --constraint "$1" "${@:2}"; }; d=$1; shift; '
+        'pip() { "$0" -m pip install --progress-bar raw --constraint "$1" "${@:2}"; }; d=$1; shift; '
         'pip "$d/constraints.txt" "$@" || '
         '{ echo "not every version here can be had there: pinning what pip installed only"; '
         'pip "$d/constraints-pip.txt" "$@"; }'
